@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cn46q0b5u8cm1"]
+
+[ext_resource type="Script" uid="uid://bjmg1fwjborp5" path="res://character_body_3d.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://lo573ehi77hb" path="res://icon.svg" id="1_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[node name="main" type="Node3D" unique_id=2037791211]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1264335569]
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite3D" type="Sprite3D" parent="CharacterBody3D" unique_id=511905962]
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=182744953]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.70196074, 0, 0.085887395, 0.41960785)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1205753136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.019129753)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=584273632]
+transform = Transform3D(-0.73829335, -0.6744797, 0, 0.6744797, -0.73829335, 0, 0, 0, 1, 3.7499607, 0, -6.69171)
+texture = ExtResource("1_ig7tw")
