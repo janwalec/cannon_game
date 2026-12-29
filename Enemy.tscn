@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://tm5b0bgaghi8"]
+
+[ext_resource type="Script" uid="uid://cnwewrv1bmost" path="res://enemy.gd" id="1_tt7e2"]
+[ext_resource type="Texture2D" uid="uid://lo573ehi77hb" path="res://icon.svg" id="2_s7bn3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7bn3"]
+size = Vector3(1, 1, 0.36)
+
+[node name="EnemyScene" type="Node3D" unique_id=318183575]
+
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=2095360551]
+script = ExtResource("1_tt7e2")
+speed = 20.0
+
+[node name="Sprite3D" type="Sprite3D" parent="Enemy" unique_id=1651079452]
+texture = ExtResource("2_s7bn3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1903855726]
+shape = SubResource("BoxShape3D_s7bn3")

@@ -2,24 +2,61 @@
 
 [ext_resource type="Script" uid="uid://bjmg1fwjborp5" path="res://character_body_3d.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://lo573ehi77hb" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bunpo6rd5s7t4" path="res://enemy_timer.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://tm5b0bgaghi8" path="res://Enemy.tscn" id="4_1bvp3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+size = Vector3(3, 0.1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(3, 0.1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(3, 1, 0.1)
+
 [node name="main" type="Node3D" unique_id=2037791211]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1264335569]
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=1345999672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -18.624)
+script = ExtResource("3_h2yge")
+enemy_scene = ExtResource("4_1bvp3")
+spawn_range_x = 10
+
+[node name="Timer" type="Timer" parent="EnemySpawner" unique_id=1168284939]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=740323938]
+transform = Transform3D(1, 0, 0, 0, 0.07868073, 0.9968999, 0, -0.9968999, 0.07868073, 0, 28.724, 0)
+spot_range = 128.505
+spot_attenuation = -0.35
+spot_angle = 80.52
+
+[node name="Player" type="Node3D" parent="." unique_id=495453663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.513, 4, 85.660255)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="Player" unique_id=1264335569]
 script = ExtResource("1_0xm2m")
 
-[node name="Sprite3D" type="Sprite3D" parent="CharacterBody3D" unique_id=511905962]
+[node name="Sprite3D" type="Sprite3D" parent="Player/CharacterBody3D" unique_id=511905962]
 texture = ExtResource("1_ig7tw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=182744953]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/CharacterBody3D" unique_id=182744953]
 shape = SubResource("BoxShape3D_ig7tw")
 debug_color = Color(0.70196074, 0, 0.085887395, 0.41960785)
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1205753136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.019129753)
+[node name="Camera3D" type="Camera3D" parent="Player/CharacterBody3D" unique_id=1205753136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22265768, -0.0048117638)
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=584273632]
-transform = Transform3D(-0.73829335, -0.6744797, 0, 0.6744797, -0.73829335, 0, 0, 0, 1, 3.7499607, 0, -6.69171)
-texture = ExtResource("1_ig7tw")
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1567616153 groups=["enemy_hitbox"]]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1798975587]
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2014824765]
+shape = SubResource("BoxShape3D_lquwl")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1967081669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1908638, 2.4829977)
+shape = SubResource("BoxShape3D_1bvp3")

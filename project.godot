@@ -23,6 +23,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
+[global_group]
+
+enemy_hitbox=""
+
 [gui]
 
 common/auto_focus_strategy=1
