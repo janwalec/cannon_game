@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://byakoyxeuastd"]
+
+[ext_resource type="PackedScene" uid="uid://tm5b0bgaghi8" path="res://Enemy.tscn" id="1_qckmv"]
+[ext_resource type="Script" uid="uid://dsgjmwlndvqbr" path="res://fast_enemy.gd" id="2_epbdy"]
+[ext_resource type="PackedScene" uid="uid://dtked0nbtu2wh" path="res://models/motocykl.glb" id="3_y05ou"]
+
+[node name="EnemyScene" unique_id=318183575 instance=ExtResource("1_qckmv")]
+
+[node name="Enemy" parent="." index="0" unique_id=2095360551]
+script = ExtResource("2_epbdy")
+
+[node name="CollisionShape3D" parent="Enemy" index="0" unique_id=1903855726]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="motocykl" parent="Enemy" index="1" unique_id=548860584 instance=ExtResource("3_y05ou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043405056, -0.6596, -0.69196105)

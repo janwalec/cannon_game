@@ -1,9 +1,24 @@
+class_name Enemy
 extends CharacterBody3D
 
-@export var speed = 5.0
+var speed
+var max_health
+var health
+
+@export var wave_amplitude: float = 0.4
+@export var wave_frequency: float = 2.0
+
+var time_passed: float = 0.0
+
+func _ready():
+	health = max_health
 
 func _physics_process(delta):
-	velocity = Vector3(0, 0, speed)
+	time_passed += delta
+
+	velocity.x = sin(time_passed * wave_frequency) * wave_amplitude
+	velocity.z = speed
+
 	move_and_slide()
 
 	for i in range(get_slide_collision_count()):

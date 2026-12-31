@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cxyjnfv8jy7sl"]
+
+[ext_resource type="PackedScene" uid="uid://tm5b0bgaghi8" path="res://Enemy.tscn" id="1_q73sg"]
+[ext_resource type="Script" uid="uid://b1t1l4acbpgro" path="res://slow_enemy.gd" id="2_12e31"]
+[ext_resource type="PackedScene" uid="uid://xdyoatifpq8w" path="res://models/czolg.glb" id="3_ji5ft"]
+
+[node name="EnemyScene" unique_id=318183575 instance=ExtResource("1_q73sg")]
+
+[node name="Enemy" parent="." index="0" unique_id=2095360551]
+script = ExtResource("2_12e31")
+
+[node name="CollisionShape3D" parent="Enemy" index="0" unique_id=1903855726]
+transform = Transform3D(2.39, 0, 0, 0, 2.39, 0, 0, 0, 2.39, 0.039636135, 0.6172543, 0.57298684)
+
+[node name="czolg" parent="Enemy" index="1" unique_id=961548012 instance=ExtResource("3_ji5ft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13697195, -0.7931497, 0.6465814)
