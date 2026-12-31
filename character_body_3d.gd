@@ -1,7 +1,7 @@
 
 extends CharacterBody3D
 
-@export var speed_character = 5.0
+@export var speed_character = 10.0
 
 @onready var camera = $Camera3D
 
